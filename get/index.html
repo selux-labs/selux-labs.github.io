@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get Selux Chatbot</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="description" content="The download, the steps and your own code.">
+<meta property="og:title" content="Get Selux Chatbot"><meta property="og:description" content="The download, the steps and your own code."><meta property="og:image" content="https://selux-labs.github.io/icons/icon-512.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="icon" href="../icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--blue:#29a7ff;--ice:#f2f8ff;--mut:#aab8ca;--line:#7fb6e026;--d:'Chakra Petch',Inter,system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#020305;color:var(--ice);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:520px;margin:auto;padding:26px 24px 70px}
+.lo{display:flex;align-items:center;gap:9px;color:var(--ice);text-decoration:none;font:600 15px var(--d);padding:8px 0}.lo svg{height:20px}
+h1{font:600 30px/1.12 var(--d);letter-spacing:-.02em;margin:30px 0 0;text-wrap:balance}h2{font:600 19px/1.3 var(--d);margin:0}
+p{margin:12px 0 0;color:var(--mut);text-wrap:pretty}p b,li b{color:var(--ice);font-weight:600}
+.b{--c:11px;display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:0 18px;border:0;background:#9fd2ff1c;color:var(--ice);font:600 16px var(--d);text-decoration:none;cursor:pointer;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
+.b.p{background:var(--blue);color:#02060c}.b.small{display:inline-flex;width:auto;min-height:44px;font-size:14.5px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}.b:focus-visible{outline-offset:-4px;outline-color:#fff}
+.go{margin-top:26px;display:grid;gap:12px}
+.code{margin-top:30px;border-block:1px solid var(--line);padding:16px 0;display:flex;align-items:center;gap:14px}.code div{flex:1}.code span{display:block;color:var(--mut);font-size:14px}.code strong{font:600 25px/1.3 var(--d);letter-spacing:.04em}
+ol{list-style:none;margin:34px 0 0;padding:0;counter-reset:n}li{counter-increment:n;padding:0 0 28px 44px;position:relative;color:var(--mut)}
+li::before{content:counter(n);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#02060c;font:600 14px/28px var(--d);text-align:center}
+li:not(:last-child)::after{content:"";position:absolute;left:13.5px;top:36px;bottom:8px;width:1px;background:var(--line)}
+li h2{font-size:17px;color:var(--ice)}li p{margin-top:4px}
+.ask{margin-top:14px;background:#141b26;border-radius:18px;padding:16px 18px;font-size:14px;color:#dbe5f1;max-width:340px}.ask div{display:flex;justify-content:flex-end;gap:22px;margin-top:14px;color:#8b9bb0;font-weight:600}.ask em{font-style:normal;color:#fff;box-shadow:0 0 0 2px var(--blue);border-radius:9px;padding:3px 10px;margin:-3px 0}.ask small{display:block;color:var(--mut);font-size:13px;margin-top:6px}
+input{width:100%;min-height:54px;margin-top:22px;background:#0a121d;border:1px solid #7fb6e055;border-radius:0;color:var(--ice);font:600 20px var(--d);text-align:center;letter-spacing:.05em;text-transform:uppercase}
+.q{font-size:14.5px}a{color:var(--blue);text-underline-offset:4px}
+#say{min-height:1.6em;color:var(--ice)}
+</style></head><body><main>
+<a class="lo" href="../"><svg viewBox="419 361 437 631" aria-hidden="true"><path fill="#29a7ff" d="M767 811l89 51v5L638 992 419 866V759l219 126zM419 487l437 251v124l-89-51L419 610zM547 413l91-52 218 126v123l-71 41-105-60 84-51 80-46-102 33z"/><path fill="#29a7ff" opacity=".48" d="M764 540l80-46-102 33z"/></svg>Selux Labs</a>
+<div id="wait"><h1>One moment</h1><p>Looking up your code.</p></div>
+<div id="no" hidden><h1 id="noT"></h1><p id="noP"></p><form id="f" hidden><input id="c" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7M2-9QXT" aria-label="Your code"><div class="go"><button class="b p">Carry on</button></div></form><div class="go" id="noB"></div></div>
+<div id="yes" hidden>
+ <h1>Selux is ready for you</h1><p id="lead">It is an AI assistant for Android phones. It is free, and it takes about three minutes.</p>
+ <div class="go"><a class="b p" id="get">Download Selux</a></div><p id="say" role="status" aria-live="polite"></p>
+ <div class="code"><div><span>Your code</span><strong id="code"></strong></div><button class="b small" id="copy">Copy</button></div>
+ <ol>
+  <li><h2>Tap Download Selux</h2><p>It is a big file, so Wi-Fi is best. If your browser asks, tap <b>Download anyway</b> or <b>Keep</b>.</p></li>
+  <li><h2>Open the file</h2><p>Tap it when it has finished, or find it in your <b>Downloads</b>.</p></li>
+  <li><h2>Allow it once</h2><p>Your phone may stop you the first time. Tap <b>Settings</b>, switch it on, and go back.</p><div class="ask">Your phone currently isn’t allowed to install unknown apps from this source.<div>Cancel<em>Settings</em></div></div></li>
+  <li><h2>Tap Install</h2><p>Selux isn’t in the Play Store yet, so your phone doesn’t know it. Tap <b>More details</b>, then <b>Install anyway</b>.</p><div class="ask">App scan recommended, or unknown app<small>The words can be a little different on your phone.</small><div><em>More details</em></div></div></li>
+  <li><h2>Open Selux</h2><p>It fills your code in by itself. Tap <b>Check my code</b>, answer a few questions, and you can start.</p><p id="key" hidden>You also need a free Groq key. Selux shows you how to get one.</p></li>
+ </ol>
+ <p class="q"><b>Samsung says it was blocked?</b> Go to Settings, Security and privacy, Auto Blocker, and switch it off. Install Selux, then switch it on again.</p>
+ <p class="q"><b>The download doesn’t start?</b> <a id="other">Try the other link</a>.</p>
+ <p class="q">Stuck? Look in the <a href="../#guide">user guide</a> or write to <a href="mailto:hello.selux@gmail.com">hello.selux@gmail.com</a>.</p>
+</div>
+</main><script>
+const $ = (id) => document.getElementById(id), show = (id) => { for (const x of ["wait", "no", "yes"]) $(x).hidden = x !== id; };
+const ua = navigator.userAgent, android = /Android/i.test(ua), apple = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+let code = "", link = "";
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  const t = Object.assign(document.createElement("textarea"), { value: text }); t.style.cssText = "position:fixed;opacity:0"; document.body.append(t); t.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch {} t.remove(); return ok;
+}
+function no(title, words, buttons = [], form = false) {
+  $("noT").textContent = title; $("noP").textContent = words; $("f").hidden = !form;
+  $("noB").replaceChildren(...buttons.map(([t, f, main]) => Object.assign(document.createElement("button"), { className: "b" + (main ? " p" : ""), textContent: t, onclick: f }))); show("no");
+}
+/** The file itself, not Drive's page about it. */
+const file = (l) => { const m = /^https:\/\/(?:drive|docs)\.google\.com\/.*?(?:\/d\/|[?&]id=)([\w-]{20,})/.exec(l); return m ? "https://drive.usercontent.google.com/download?id=" + m[1] + "&export=download&confirm=t" : l; };
+function ready(o) {
+  $("code").textContent = code; $("get").href = file(link); $("other").href = link; $("key").hidden = !o.key; show("yes");
+}
+async function look() {
+  const hit = /^#([A-Za-z2-9]{4})-?([A-Za-z2-9]{4})$/.exec(location.hash);
+  if (!hit) return no("Type your code", "It is in the message you were sent. It looks like K7M2-9QXT.", [], true);
+  code = (hit[1] + "-" + hit[2]).toUpperCase(); show("wait");
+  let o;
+  try {
+    const where = await (await fetch("../selux.json", { cache: "no-store" })).json();
+    o = await (await fetch(where.helper + "/api/invite", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code }), signal: AbortSignal.timeout(15000) })).json();
+  } catch { return no("I couldn’t check your code", "Are you online? Try again in a moment.", [["Try again", look, true]]); }
+  if (!o.ok) return o.why === "off" ? no("This code is switched off", "Write to the person who gave it to you, or to hello.selux@gmail.com.")
+    : o.why === "wait" ? no("That was a lot of tries", "Wait 15 minutes, then open the link again.") : no("I don’t know that code", "Check it and type it again.", [], true);
+  link = o.link || "";
+  if (apple) return no("Selux isn’t on iPhone yet", "It works on Android phones for now. An iPhone version is planned. Keep your code for then: " + code);
+  if (!link) return no("The download comes soon", "Your code works: " + code + ". Keep this link and open it again later.", [["Look again", look, true]]);
+  if (!android) return no("Open this on your Android phone", "Selux goes on your phone. Send yourself this link, and open it there.", [["Copy the link", async (e) => { e.target.textContent = await copy(location.href) ? "Copied" : "Press and hold the address to copy it"; }, true], ["Show me the steps anyway", () => ready(o)]]);
+  ready(o);
+}
+$("get").addEventListener("click", () => { copy(code).then((ok) => { $("say").textContent = "Your download has started." + (ok ? " Your code is copied too." : ""); }); });
+$("copy").onclick = async () => { $("copy").textContent = await copy(code) ? "Copied" : "Hold to copy"; setTimeout(() => { $("copy").textContent = "Copy"; }, 2500); };
+$("f").onsubmit = (e) => { e.preventDefault(); const c = $("c").value.toUpperCase().replace(/[^A-Z2-9]/g, ""); if (c.length !== 8) { $("noP").textContent = "A code has 8 letters and numbers, like K7M2-9QXT."; return; } const to = "#" + c.slice(0, 4) + "-" + c.slice(4); if (location.hash === to) look(); else location.hash = to; };
+addEventListener("hashchange", look); look();
+</script></body></html>
