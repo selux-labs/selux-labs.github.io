@@ -4,7 +4,7 @@
  "description": "AI, from the app down to the chip. Selux Labs builds intelligent software and explains how it works.",
  "start_url": "./",
  "scope": "./",
- "display": "browser",
+ "display": "standalone",
  "background_color": "#020305",
  "theme_color": "#020305",
  "icons": [
@@ -23,6 +23,68 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
+  }
+ ],
+ "id": "./",
+ "lang": "en",
+ "dir": "ltr",
+ "categories": [
+  "education",
+  "productivity"
+ ],
+ "shortcuts": [
+  {
+   "name": "Try Selux Chatbot",
+   "url": "./#app",
+   "icons": [
+    {
+     "src": "icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Learn",
+   "url": "./#learn",
+   "icons": [
+    {
+     "src": "icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "User guide",
+   "url": "./#guide",
+   "icons": [
+    {
+     "src": "icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "pictures/app-home.webp",
+   "sizes": "780x1600",
+   "type": "image/webp",
+   "form_factor": "narrow",
+   "label": "Selux Labs"
+  },
+  {
+   "src": "pictures/app-try.webp",
+   "sizes": "780x1600",
+   "type": "image/webp",
+   "form_factor": "narrow",
+   "label": "Try Selux Chatbot"
+  },
+  {
+   "src": "pictures/app-learn.webp",
+   "sizes": "780x1600",
+   "type": "image/webp",
+   "form_factor": "narrow",
+   "label": "Free lessons about AI, chips and robots"
   }
  ]
 }
