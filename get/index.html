@@ -35,14 +35,17 @@ input{width:100%;min-height:54px;margin-top:22px;background:#0a121d;border:1px s
  <div class="go"><a class="b p" id="get">Download Selux</a></div><p id="say" role="status" aria-live="polite"></p>
  <div class="code"><div><span>Your code</span><strong id="code"></strong></div><button class="b small" id="copy">Copy</button></div>
  <ol>
-  <li><h2>Tap Download Selux</h2><p>It is a big file, so Wi-Fi is best. If your browser asks, tap <b>Download anyway</b> or <b>Keep</b>.</p></li>
+  <li><h2>Tap Download Selux</h2><p id="big">It is a big file, so Wi-Fi is best.</p><p>If your browser asks, tap <b>Download anyway</b> or <b>Keep</b>. To see how far it is, pull down from the top of your screen. If it stops, tap <b>Resume</b> there. It carries on where it was.</p></li>
   <li><h2>Open the file</h2><p>Tap it when it has finished, or find it in your <b>Downloads</b>.</p></li>
   <li><h2>Allow it once</h2><p>Your phone may stop you the first time. Tap <b>Settings</b>, switch it on, and go back.</p><div class="ask">Your phone currently isn’t allowed to install unknown apps from this source.<div>Cancel<em>Settings</em></div></div></li>
   <li><h2>Tap Install</h2><p>Selux isn’t in the Play Store yet, so your phone doesn’t know it. Tap <b>More details</b>, then <b>Install anyway</b>.</p><div class="ask">App scan recommended, or unknown app<small>The words can be a little different on your phone.</small><div><em>More details</em></div></div></li>
-  <li><h2>Open Selux</h2><p>It fills your code in by itself. Tap <b>Check my code</b>, answer a few questions, and you can start.</p><p id="key" hidden>You also need a free Groq key. Selux shows you how to get one.</p></li>
+  <li><h2>Open Selux</h2><p>It fills your code in by itself. Tap <b>Check my code</b>, answer a few questions, and you can start.</p><p>Selux then asks for a free Groq key and shows you how to get one.<span id="key"> If you can’t get one, tap <b>I can’t get a key</b> and carry on.</span></p></li>
  </ol>
  <p class="q"><b>Samsung says it was blocked?</b> Go to Settings, Security and privacy, Auto Blocker, and switch it off. Install Selux, then switch it on again.</p>
- <p class="q"><b>The download doesn’t start?</b> <a id="other">Try the other link</a>.</p>
+ <p class="q"><b>It says the app is invalid?</b> The file broke on the way. Delete it, then download it again.</p>
+ <p class="q"><b>Is it slow?</b> Pause your other downloads until Selux is finished. They share the same internet.</p>
+ <p class="q"><b>Paying for data?</b> If a friend near you has the file already, they can send it to you with Quick Share. That uses no data. Then carry on here with your own code.</p>
+ <p class="q" id="two"><b>The download doesn’t start?</b> <a id="other">Try the other link</a>.</p>
  <p class="q">Stuck? Look in the <a href="../#guide">user guide</a> or write to <a href="mailto:hello.selux@gmail.com">hello.selux@gmail.com</a>.</p>
 </div>
 </main><script>
@@ -58,10 +61,12 @@ function no(title, words, buttons = [], form = false) {
   $("noT").textContent = title; $("noP").textContent = words; $("f").hidden = !form;
   $("noB").replaceChildren(...buttons.map(([t, f, main]) => Object.assign(document.createElement("button"), { className: "b" + (main ? " p" : ""), textContent: t, onclick: f }))); show("no");
 }
-/** The file itself, not Drive's page about it. */
+const mb = (n) => Math.round(n / 1e6) + " MB";
+/** The file itself. Drive's own page about it opens the Drive app on many phones, and that wants a Google account first. */
 const file = (l) => { const m = /^https:\/\/(?:drive|docs)\.google\.com\/.*?(?:\/d\/|[?&]id=)([\w-]{20,})/.exec(l); return m ? "https://drive.usercontent.google.com/download?id=" + m[1] + "&export=download&confirm=t" : l; };
 function ready(o) {
-  $("code").textContent = code; $("get").href = file(link); $("other").href = link; $("key").hidden = !o.key; show("yes");
+  $("code").textContent = code; $("get").href = file(link); if (o.size) { $("get").textContent = "Download Selux (" + mb(o.size) + ")"; $("big").textContent = "It is " + mb(o.size) + ", so Wi-Fi is best. On mobile data it uses that much of your data."; }
+  $("other").href = file(link).replace("&confirm=t", ""); $("two").hidden = file(link) === link; $("key").hidden = o.key; show("yes");
 }
 async function look() {
   const hit = /^#([A-Za-z2-9]{4})-?([A-Za-z2-9]{4})$/.exec(location.hash);
